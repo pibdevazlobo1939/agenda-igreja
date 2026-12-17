@@ -1,297 +1,61 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Agenda PIB Vaz Lobo 2026</title>
-    
-    <!-- CSS e Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
-    
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; }
-        .header-igreja { width: 100%; background: #fff; text-align: center; border-bottom: 3px solid #1a5f7a; }
-        .header-igreja img { width: 100%; max-width: 100%; height: auto; display: block; }
-        .container { padding: 15px; position: relative; max-width: 800px; margin: auto; }
-
-        /* TELA DE INÍCIO / MENU */
-        #tela-inicio { text-align: center; padding: 20px 10px; }
-        .pergunta-agendamento { font-size: 1.3em; font-weight: bold; color: #1a5f7a; margin-bottom: 25px; }
-
-        /* Estilo dos Botões 3D Metalizados */
-        .botoes-menu { display: flex; flex-direction: column; gap: 20px; align-items: center; max-width: 450px; margin: 0 auto; }
-        
-        .btn-glossy {
-            width: 100%; padding: 18px 20px; border-radius: 12px; font-size: 1.1em; font-weight: bold; text-transform: uppercase;
-            letter-spacing: 0.5px; color: #ffffff; cursor: pointer; border: 2px solid #ffffff;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.3), inset 0 2px 3px rgba(255,255,255,0.8), inset 0 -4px 6px rgba(0,0,0,0.4);
-            display: flex; align-items: center; justify-content: center; gap: 12px;
-            transition: all 0.2s ease-in-out; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-        }
-        .btn-glossy:active { transform: translateY(3px); box-shadow: 0 3px 6px rgba(0,0,0,0.3), inset 0 2px 3px rgba(255,255,255,0.8); }
-
-        /* Cores Verde e Azul Gel/Glossy */
-        .btn-glossy-azul { background: linear-gradient(180deg, #3291b8 0%, #1a5f7a 50%, #0f3d50 100%); }
-        .btn-glossy-verde { background: linear-gradient(180deg, #4caf50 0%, #2e7d32 50%, #1b4d1f 100%); }
-
-        /* TELA DO CALENDÁRIO */
-        #tela-calendario { display: none; }
-        
-        .top-bar-cal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
-        
-        .btn-voltar {
-            background: #666; color: white; border: none; padding: 10px 16px; border-radius: 8px;
-            font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.85em;
-        }
-
-        .btn-reserva-interna {
-            flex: 1; min-width: 200px; display: flex; align-items: center; justify-content: center; gap: 8px;
-            color: white; text-align: center; padding: 12px 18px; border-radius: 8px; text-decoration: none; 
-            font-weight: bold; font-size: 0.95em; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border: 2px solid #fff;
-        }
-
-        #custom-month-title { text-align: center; font-size: 1.8em; font-weight: bold; color: #1a5f7a; text-transform: uppercase; margin: 10px 0; }
-        .calendario-card { background: white; border-radius: 15px; padding: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; }
-        
-        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: #1a5f7a; color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; }
-        .btn-prev { left: -10px; }
-        .btn-next { right: -10px; }
-        
-        .fc-toolbar { display: none !important; }
-        .view-selector { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
-        .view-selector button { padding: 8px 14px; border-radius: 20px; border: 1px solid #1a5f7a; background: white; color: #1a5f7a; font-weight: bold; font-size: 0.75em; text-transform: uppercase; cursor: pointer; }
-        .view-selector button.active { background: #1a5f7a; color: white; }
-
-        .footer { text-align: center; padding: 30px 20px; color: #777; font-size: 0.85em; line-height: 1.6; }
-        
-        .fc-list-event-time, .fc-list-day-side-text { display: none !important; } 
-        .fc-event-title { white-space: normal !important; font-size: 0.85em; }
-
-        /* PADRONIZAÇÃO DOS EVENTOS DO GOOGLE CALENDAR */
-        .fc-daygrid-event-dot {
-            display: none !important;
-        }
-
-        .fc-daygrid-block-event, 
-        .fc-daygrid-dot-event {
-            border: none !important;
-            padding: 3px 6px !important;
-            border-radius: 4px !important;
-        }
-
-        .fc-daygrid-event-title, 
-        .fc-event-title,
-        .fc-event-main {
-            color: #ffffff !important;
-            font-weight: bold !important;
-        }
-    </style>
-</head>
-<body>
-
-<div class="header-igreja">
-    <img src="https://raw.githubusercontent.com/pibdevazlobo1939/agenda-igreja/main/logo_calendario%20da%20igreja2026.jpg" alt="PIB Vaz Lobo">
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIB Vaz Lobo — Calendário de 2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#0a2557;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(900px 600px at 85% -10%,rgba(40,170,255,.28),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(90,80,255,.25),transparent 60%),linear-gradient(180deg,#0b2f6b,#0a2557 70%,#081d44)}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%)}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;max-width:640px;margin:0 auto}
+.logo{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);animation:up .8s both}
+.igreja{margin-top:20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9c4ea;font-weight:600;animation:up .8s .1s both}
+.line{width:48px;height:2px;background:#FAC775;margin:22px auto;border-radius:2px;animation:up .8s .15s both}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em;animation:up .8s .2s both}
+h1 em{font-style:normal;color:#FAC775}
+.sub{margin-top:16px;font-size:clamp(15px,4vw,17px);line-height:1.6;color:#c9d9f0;max-width:440px;animation:up .8s .3s both}
+.cd{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,2vw,14px);margin-top:42px;animation:up .8s .4s both}
+.u{min-width:clamp(54px,17vw,92px);padding:16px 0 12px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.u b{display:block;font-size:clamp(30px,9vw,46px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.u span{display:block;margin-top:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a9c4ea}
+.sep{font-size:clamp(18px,6vw,32px);line-height:1;padding-top:18px;color:rgba(255,255,255,.3);font-weight:300}
+.date{margin-top:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a9c4ea;animation:up .8s .5s both}
+.date b{color:#fff;font-weight:600}
+footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(169,196,234,.6)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="bg"></div>
+<main>
+<img class="logo" alt="Logo da PIB Vaz Lobo" src="data:image/png;base64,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">
+<div class="igreja">Primeira Igreja Batista em Vaz Lobo</div>
+<div class="line"></div>
+<h1>Calendário<br>de <em>2027</em></h1>
+<p class="sub">Estamos atualizando o calendário de eventos da igreja para o novo ano. Em breve ele estará disponível para todos os irmãos.</p>
+<div class="cd" id="cd">
+<div class="u"><b id="d">--</b><span>dias</span></div><div class="sep">:</div>
+<div class="u"><b id="h">--</b><span>horas</span></div><div class="sep">:</div>
+<div class="u"><b id="m">--</b><span>min</span></div><div class="sep">:</div>
+<div class="u"><b id="s">--</b><span>seg</span></div>
 </div>
-
-<div class="container">
-
-    <!-- 1. TELA INICIAL COM BOTOES METALIZADOS -->
-    <div id="tela-inicio">
-        <div class="pergunta-agendamento">
-            ESCOLHA UMA DAS OPÇÕES DE AGENDAMENTO ABAIXO:
-        </div>
-
-        <div class="botoes-menu">
-            <button class="btn-glossy btn-glossy-azul" onclick="abrirCalendario('eventos')">
-                <i class="fas fa-calendar-alt"></i> Agendar Evento/Atividade
-            </button>
-            <button class="btn-glossy btn-glossy-verde" onclick="abrirCalendario('cantina')">
-                <i class="fas fa-utensils"></i> Reservar Cantina
-            </button>
-        </div>
-    </div>
-
-    <!-- 2. TELA DO CALENDÁRIO -->
-    <div id="tela-calendario">
-        
-        <div class="top-bar-cal">
-            <button class="btn-voltar" onclick="voltarInicio()">
-                <i class="fas fa-arrow-left"></i> Voltar
-            </button>
-
-            <a id="btn-reserva-contato" href="#" class="btn-reserva-interna" target="_blank">
-                <i class="fab fa-whatsapp"></i> RESERVE UMA DATA
-            </a>
-        </div>
-
-        <div id="custom-month-title"></div>
-
-        <div class="view-selector">
-            <button id="btn-mesh" class="active" onclick="changeView('dayGridMonth', this)">CALENDÁRIO</button>
-            <button id="btn-lista" onclick="changeView('listMonth', this)">LISTA DE EVENTOS</button>
-        </div>
-
-        <div class="calendario-card">
-            <button class="nav-btn btn-prev" onclick="calPrev()">&#10094;</button>
-            <button class="nav-btn btn-next" onclick="calNext()">&#10095;</button>
-            <div id="calendar"></div>
-        </div>
-    </div>
-
-    <!-- RODAPÉ FIXO -->
-    <div class="footer">
-        <b>"Até aqui o Senhor nos ajudou." (1 Samuel 7:12)</b><br>
-        <i>Desenvolvido pela equipe de Comunicação PIBVL.</i>
-    </div>
-</div>
-
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/pt-br.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/google-calendar@5.11.3/main.min.js"></script>
-
+<div class="date">Abertura em <b>1º de fevereiro de 2027</b></div>
+</main>
+<footer>Ministério da Comunicação</footer>
 <script>
-    var calendar;
-    var calendarIniciado = false;
-
-    // CREDENCIAIS GOOGLE CALENDAR
-    const GOOGLE_API_KEY = 'AIzaSyCFYYuGZzT-wAz1K1QdLfpQ8w5h5j5mrZ4';
-    const ID_AGENDA_EVENTOS = '2eb00c4b73ae3ccd71c18685ae370fc0093d25053f96023d136fb9fcf92a12b1@group.calendar.google.com';
-    const ID_AGENDA_CANTINA = 'e8131609e45e45262631caec0830f90b5514240178b41ee49515c03d0b7c9038@group.calendar.google.com';
-
-    // WHATSAPP CONTATOS
-    const LINK_WA_EVENTOS = "https://wa.me/5521966709417?text=Olá,%20gostaria%20de%20reservar%20uma%20data%20no%20Cálendario%20da%20Igreja";
-    const LINK_WA_CANTINA = "https://wa.me/5521994639645?text=Olá,%20gostaria%20de%20reservar%20uma%20data%20na%20%20Cantina.";
-
-    // EVENTOS FIXOS DO CÓDIGO (SEM CANTINAS)
-    const listaEventosFixo = [
-        { title: 'Reunião de Obreiros (Manhã)', start: '2026-03-14' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-04-18' },
-        { title: 'Conferência do Espírito Santo', start: '2026-05-01' },
-        { title: 'Conferência do Espírito Santo', start: '2026-05-02' },
-        { title: 'Conferência do Espírito Santo', start: '2026-05-03' },
-        { title: 'Culto da Rede Teens (A Tarde)', start: '2026-05-03' },
-        { title: 'Rede de Mulheres (A Tarde)', start: '2026-05-09' },
-        { title: 'Reunião de Obreiros (Manhã)', start: '2026-05-23' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-05-23' },
-        { title: 'Conferência da Família', start: '2026-05-29' },
-        { title: 'Conferência da Família', start: '2026-05-30' },
-        { title: 'Conferência da Família', start: '2026-05-31' },
-        { title: 'Culto da Rede Teens (A Tarde)', start: '2026-06-07' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-06-20' },
-        { title: 'Conferência Eu tenho um chamado', start: '2026-07-03' },
-        { title: 'Conferência Eu tenho um chamado', start: '2026-07-04' },
-        { title: 'Reunião de Obreiros (Manhã)', start: '2026-07-04' },
-        { title: 'Conferência Eu tenho um chamado', start: '2026-07-05' },
-        { title: 'Evento dos Kids (Manhã)', start: '2026-07-11' },
-        { title: 'Ensaio Geral Minist.Louvor (A Tarde)', start: '2026-07-18' },
-        { title: 'Culto do Ministério do Louvor', start: '2026-07-25' },
-        { title: 'Culto do Ministério do Louvor', start: '2026-07-26' },
-        { title: 'Culto da Rede Teens (A Tarde)', start: '2026-08-02' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-08-22' },
-        { title: 'Culto da Juventude', start: '2026-08-28' },
-        { title: 'Culto da Juventude', start: '2026-08-29' },
-        { title: 'Culto da Juventude', start: '2026-08-30' },
-        { title: 'Culto da Rede Teens (A Tarde)', start: '2026-09-13' },
-        { title: 'Reunião de Obreiros (Manhã)', start: '2026-09-12' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-09-26' },
-        { title: 'Imersão', start: '2026-10-04' },
-        { title: 'Culto do Ministério de Dança (Noite)', start: '2026-10-31' },
-        { title: 'Reunião de Obreiros (Manhã)', start: '2026-11-14' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-11-21' },
-        { title: 'Treinamento de Líderes', start: '2026-12-04' },
-        { title: 'Treinamento de Líderes', start: '2026-12-05' },
-        { title: 'Culto da Rede Teens (A Tarde)', start: '2026-12-06' },
-        { title: 'Encontro de Homens (A Tarde)', start: '2026-12-12' }
-    ];
-
-    // EVENTOS FIXOS DA CANTINA (AGOSTO A DEZEMBRO)
-    const listaCantinaFixo = [
-        { title: 'Dança (Manhã)', start: '2026-08-02' },
-        { title: 'Juventude - Grupo Sarah (Manhã)', start: '2026-08-09' },
-        { title: 'Juventude - Grupo Esther (Manhã)', start: '2026-08-16' },
-        { title: 'Juventude - Grupo Beby (Manhã)', start: '2026-08-23' },
-        { title: 'Juventude (Manhã)', start: '2026-08-30' },
-        { title: 'Dança (Manhã)', start: '2026-09-06' },
-        { title: 'Departamento Infantil (Manhã)', start: '2026-09-13' },
-        { title: 'Célula - Levi (Noite)', start: '2026-09-13' },
-        { title: 'Célula - Levi (Noite)', start: '2026-09-20' },
-        { title: 'Departamento Infantil (Manhã)', start: '2026-09-27' },
-        { title: 'Dança (Manhã)', start: '2026-10-04' },
-        { title: 'Multimídia (Manhã)', start: '2026-10-11' },
-        { title: 'Célula - Levi (Noite)', start: '2026-10-18' },
-        { title: 'Departamento Infantil (Manhã)', start: '2026-10-25' },
-        { title: 'Ministério de Dança (Noite)', start: '2026-10-31' },
-        { title: 'Dança (Manhã)', start: '2026-11-01' },
-        { title: 'Almoço Dança (Manhã)', start: '2026-11-08' },
-        { title: 'Multimídia (Noite)', start: '2026-11-08' },
-        { title: 'Célula - Levi (Noite)', start: '2026-11-15' },
-        { title: 'Departamento Infantil (Manhã)', start: '2026-11-22' },
-        { title: 'Departamento Infantil (Manhã)', start: '2026-12-13' }
-    ];
-
-    function abrirCalendario(tipo) {
-        document.getElementById('tela-inicio').style.display = 'none';
-        document.getElementById('tela-calendario').style.display = 'block';
-
-        const btnReserva = document.getElementById('btn-reserva-contato');
-
-        if (!calendarIniciado) {
-            var calendarEl = document.getElementById('calendar');
-            calendar = new FullCalendar.Calendar(calendarEl, {
-                locale: 'pt-br',
-                initialView: 'dayGridMonth',
-                height: 'auto',
-                headerToolbar: false,
-                displayEventTime: false,
-                eventDisplay: 'block', // Força exibição em bloco
-                eventClick: function(info) {
-                    info.jsEvent.preventDefault(); // Impede o redirecionamento ao clicar no evento
-                },
-                googleCalendarApiKey: GOOGLE_API_KEY,
-                datesSet: function(info) {
-                    var fullTitle = info.view.title;
-                    var monthOnly = fullTitle.split(' de ')[0];
-                    document.getElementById('custom-month-title').innerText = monthOnly;
-                }
-            });
-            calendar.render();
-            calendarIniciado = true;
-        }
-
-        // Limpa fontes ativas no momento
-        var fontesAtivas = calendar.getEventSources();
-        fontesAtivas.forEach(f => f.remove());
-
-        // Conecta Fonte Local + Google Agenda
-        if (tipo === 'eventos') {
-            calendar.addEventSource({ events: listaEventosFixo, color: '#1a5f7a', textColor: '#ffffff' });
-            calendar.addEventSource({ googleCalendarId: ID_AGENDA_EVENTOS, color: '#1a5f7a', textColor: '#ffffff' });
-            btnReserva.href = LINK_WA_EVENTOS;
-            btnReserva.style.backgroundColor = "#1a5f7a";
-        } else {
-            calendar.addEventSource({ events: listaCantinaFixo, color: '#2e7d32', textColor: '#ffffff' });
-            calendar.addEventSource({ googleCalendarId: ID_AGENDA_CANTINA, color: '#2e7d32', textColor: '#ffffff' });
-            btnReserva.href = LINK_WA_CANTINA;
-            btnReserva.style.backgroundColor = "#2e7d32";
-        }
-        
-        calendar.updateSize();
-    }
-
-    function voltarInicio() {
-        document.getElementById('tela-calendario').style.display = 'none';
-        document.getElementById('tela-inicio').style.display = 'block';
-    }
-
-    function calPrev() { calendar.prev(); }
-    function calNext() { calendar.next(); }
-    function changeView(viewType, btn) {
-        calendar.changeView(viewType);
-        document.querySelectorAll('.view-selector button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-</script>
-</body>
-</html>
+// 1º de fevereiro de 2027, 00:00 (horário de Brasília, UTC-3)
+var ALVO=new Date('2027-02-01T00:00:00-03:00').getTime();
+// Quando o dia chegar, abre o calendário automaticamente.
+var CALENDARIO='calendario.html';
+function p(n){return n<10?'0'+n:''+n}
+function tick(){
+  var r=ALVO-Date.now();
+  if(r<=0){location.replace(CALENDARIO);return}
+  var s=Math.floor(r/1000);
+  document.getElementById('d').textContent=p(Math.floor(s/86400));
+  document.getElementById('h').textContent=p(Math.floor(s%86400/3600));
+  document.getElementById('m').textContent=p(Math.floor(s%3600/60));
+  document.getElementById('s').textContent=p(s%60);
+}
+tick();setInterval(tick,1000);
+</script></body></html>
