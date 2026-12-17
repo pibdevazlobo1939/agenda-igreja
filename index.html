@@ -8,7 +8,7 @@ html,body{height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#0a2557;overflow-x:hidden}
 .bg{position:fixed;inset:0;background:radial-gradient(900px 600px at 85% -10%,rgba(40,170,255,.28),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(90,80,255,.25),transparent 60%),linear-gradient(180deg,#0b2f6b,#0a2557 70%,#081d44)}
 .bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%)}
-main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;max-width:640px;margin:0 auto}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px 70px;max-width:640px;margin:0 auto}
 .logo{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);animation:up .8s both}
 .igreja{margin-top:20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9c4ea;font-weight:600;animation:up .8s .1s both}
 .line{width:48px;height:2px;background:#FAC775;margin:22px auto;border-radius:2px;animation:up .8s .15s both}
@@ -22,6 +22,8 @@ h1 em{font-style:normal;color:#FAC775}
 .sep{font-size:clamp(18px,6vw,32px);line-height:1;padding-top:18px;color:rgba(255,255,255,.3);font-weight:300}
 .date{margin-top:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a9c4ea;animation:up .8s .5s both}
 .date b{color:#fff;font-weight:600}
+.aviso{margin-top:28px;max-width:440px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:3px solid #FAC775;font-size:14px;line-height:1.55;color:#d7e4f6;text-align:left;animation:up .8s .6s both}
+.aviso b{color:#fff}
 footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(169,196,234,.6)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -40,6 +42,7 @@ footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:11p
 <div class="u"><b id="s">--</b><span>seg</span></div>
 </div>
 <div class="date">Abertura em <b>1º de fevereiro de 2027</b></div>
+<div class="aviso"><b>Já tem a data do seu evento ou atividade em mente?</b> Guarde-a até a abertura do novo calendário. A equipe de Comunicação avisará no grupo da igreja assim que ele estiver disponível.</div>
 </main>
 <footer>Ministério da Comunicação</footer>
 <script>
